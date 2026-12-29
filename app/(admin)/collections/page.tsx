@@ -134,6 +134,8 @@ export default function CollectionsPage() {
       const created = await createTheme({ name: themeName.trim(), themeColorId }).unwrap();
       setThemeId(created.id);
       setThemeName("");
+      setThemeColorId("");
+      setThemeError("");
       setThemeFormOpen(false);
       toast({ status: "success", title: "Theme created", description: `${created.name} is ready for collections.` });
     } catch {

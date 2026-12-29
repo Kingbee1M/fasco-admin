@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import PageHeading from "../../../components/page-heading";
 import { useToast } from "../../../components/toast-provider";
 import Dropdown, { type DropdownOption } from "../../../components/dropdown";
@@ -17,7 +16,6 @@ import {
 import type { CreateAdminProductPayload } from "@/types/product.types";
 
 export default function CreateProductPage() {
-  const router = useRouter();
   const toast = useToast();
   const [createProduct, { isLoading }] = useCreateAdminProductMutation();
   const [uploadMedia, { isLoading: isUploading }] = useUploadMediaMutation();
@@ -120,7 +118,19 @@ export default function CreateProductPage() {
         title: "Product created",
         description: `${title} has been added to your catalog.`,
       });
-      router.push("/products");
+      previewUrls.current.forEach((url) => URL.revokeObjectURL(url));
+      previewUrls.current = [];
+      setTitle("");
+      setDescription("");
+      setSku("");
+      setPrice("");
+      setStock("");
+      setColorIds([]);
+      setTagIds([]);
+      setFiles([]);
+      setPreviews([]);
+      setDragging(false);
+      setError(null);
     } catch {
       setError("We couldn’t save this product. Check the details and try again.");
     }
